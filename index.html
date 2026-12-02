@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle Defect Early-Warning | Mirna Neves</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  :root { --text:#191919; --text2:#666666; --grid:#e6e6e6; --blue:#257de0; --orange:#f47230; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--text); background:#fafafa; }
+  main { max-width:1100px; margin:0 auto; padding:32px 20px 60px; }
+  h1 { font-size:30px; margin:0 0 6px; } h2 { font-size:20px; margin:0 0 4px; }
+  .sub, .note { color:var(--text2); } .sub { font-size:16px; margin:0 0 24px; line-height:1.5; }
+  .note { font-size:13px; line-height:1.5; margin:8px 0 0; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-bottom:20px; }
+  .tile, .card { background:#fff; border:1px solid var(--grid); border-radius:10px; }
+  .tile { padding:16px 18px; } .tile .v { font-size:30px; font-weight:650; }
+  .tile .l { color:var(--text2); font-size:14px; margin-top:4px; line-height:1.35; }
+  .card { padding:20px; margin-bottom:20px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media (max-width:800px) { .grid2 { grid-template-columns:1fr; } }
+  table { border-collapse:collapse; width:100%; font-size:14px; margin-top:10px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--grid); }
+  th { color:var(--text2); font-weight:600; } td { font-variant-numeric:tabular-nums; }
+  .key { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--orange); margin-right:6px; }
+  footer { color:var(--text2); font-size:13px; line-height:1.6; } a { color:var(--blue); }
+</style></head>
+<body><main>
+
+<h1>Can owner complaints predict vehicle recalls?</h1>
+<p class="sub">An early-warning analysis of 2,606 U.S. light-vehicle safety recalls (model years 2015+)
+and 391,233 NHTSA owner complaints, using a
+statistical process control (c-chart) alert on monthly complaint volume.</p>
+
+<div class="tiles">
+  <div class="tile"><div class="v">68%</div><div class="l">of recalls had owner complaints on the same vehicle &amp; system first</div></div>
+  <div class="tile"><div class="v">20 mo</div><div class="l">median time from first complaint to recall filing</div></div>
+  <div class="tile"><div class="v">34%</div><div class="l">of recalls flagged early by the alert (≥2 complaints, 3σ)</div></div>
+  <div class="tile"><div class="v">19 mo</div><div class="l">median lead time of the alert before the recall</div></div>
+  <div class="tile"><div class="v">1.8×</div><div class="l">recall likelihood after an alert vs. the 22% base rate</div></div>
+</div>
+
+<div class="card">
+  <h2>Case study: the alert fired 28 months before the recall</h2>
+  <p class="note">2022 Honda Civic - Steering (recall 24V744000). Monthly owner complaints vs. the alert threshold
+  (12-month baseline + 3σ). <span class="key"></span>Orange dots are months that crossed it.</p>
+  <div style="height:360px; width:100%;">                            <div id="5ec477d6-7dac-4ce8-8e6f-ba2cdc48f719" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("5ec477d6-7dac-4ce8-8e6f-ba2cdc48f719")) {                    Plotly.newPlot(                        "5ec477d6-7dac-4ce8-8e6f-ba2cdc48f719",                        [{"hovertemplate":"%{x|%b %Y}\u003cbr\u003eThreshold: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#666666","dash":"dot","width":1.5},"mode":"lines","name":"Alert threshold","x":["2021-08-01T00:00:00.000000","2021-09-01T00:00:00.000000","2021-10-01T00:00:00.000000","2021-11-01T00:00:00.000000","2021-12-01T00:00:00.000000","2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAQQNps38x2+ARAANHWHuiFAEAAAAAAAAD8P5Ylg4ePqvg\u002f2cuzvjhD9j9kf6J8fzr+PwAAAAAAAPw\u002fsHQNStcu+j\u002f+aem8AWECQDB7dGsx0QNAwvz8rUTTAkAA0dYe6IUAQNps38x2+ARAMcm\u002fYzn\u002fBkCqe4HJkjATQIheaPp4SyZAqUgHggUaMECIEEAty1c0QAkKqXihrzxAYjrJtbJfQEDuEhSNwdBBQKA2xOeXo0JAdhYJ2VQ9Q0BYUoiJfchDQH8KdlGWfERARn1dCaD9RUDNP04NCthGQCPWEjIY9UdAKopP0bU4SEBuy18RzzhJQIKqD2pFlkdAbeGkJ9dER0DwWHvd3gBHQFzYaB4SHEdAWB0BqEPzRkCwBsala8pGQJyMUmtDhkZAQuBsrW2rRUD80aYDBqZEQBsxgwFqpkFAVyqqEzfXPkB6NLlDd1c5QLQJf\u002fcq8zRA0WiXTsafMUAqYlv48ZwtQBBDGdgy4ylAANHWHuiFKEB2DyrhidsmQAAAAAAAACRA"},"type":"scatter"},{"hovertemplate":"%{x|%b %Y}\u003cbr\u003eComplaints: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2},"mode":"lines","name":"Complaints","x":["2021-08-01T00:00:00.000000","2021-09-01T00:00:00.000000","2021-10-01T00:00:00.000000","2021-11-01T00:00:00.000000","2021-12-01T00:00:00.000000","2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000"],"y":{"dtype":"i1","bdata":"AQAAAAAAAQAAAgEAAAIBCSglI0ckHBALCg8dGT0qNigeFxIIBwoNBgYCBgMDAQQDAQAC"},"type":"scatter"},{"hovertemplate":"%{x|%b %Y}\u003cbr\u003eAlert: %{y} complaints\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#f47230","line":{"color":"white","width":2},"size":10},"mode":"markers","name":"Alert","x":["2022-05-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-02-01T00:00:00.000000"],"y":{"dtype":"i1","bdata":"AgkoJSNHJD02"},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"line":{"color":"#191919","width":1.5},"type":"line","x0":"2024-10-03T00:00:00","x1":"2024-10-03T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"},{"line":{"color":"#f47230","dash":"dash","width":1.5},"type":"line","x0":"2022-05-01T00:00:00","x1":"2022-05-01T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"}],"annotations":[{"font":{"color":"#191919"},"showarrow":false,"text":"Recall filed","x":"2024-10-03T00:00:00","xanchor":"right","xshift":-6,"y":1,"yref":"paper"},{"font":{"color":"#191919"},"showarrow":false,"text":"First alert","x":"2022-05-01T00:00:00","xanchor":"left","xshift":6,"y":1,"yref":"paper"}],"margin":{"l":10,"r":20,"t":10,"b":40},"font":{"family":"system-ui, -apple-system, Segoe UI, sans-serif","size":13,"color":"#191919"},"hoverlabel":{"font":{"size":13},"bgcolor":"white"},"height":360,"showlegend":true,"xaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6"},"yaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6","title":{"font":{"color":"#666666"},"text":"Complaints per month"}},"legend":{"orientation":"h","y":-0.15,"x":0}},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div>
+  <p class="note"><b>Recall defect (NHTSA):</b> Honda (american honda motor co.) is recalling certain 2023-2025 acura integra, civic type r, cr-v hybrid, cr-v, hr-v, 2022-2025 civic, civic hatchback, 2024-2025 acura integra type s, 2025 cr-v fuel cell ev, civic hybrid, and civic hatchback hybrid vehicles.  the steering gearbox...</p>
+</div>
+
+<div class="card">
+  <h2>Regulator-influenced recalls had years of warning</h2>
+  <p class="note">Recalls NHTSA's Office of Defects Investigation influenced vs. those automakers launched on their own.</p>
+  <table>
+    <tr><th></th><th>Recalls</th><th>Complaints first</th><th>Median complaints before</th>
+        <th>Median months (first complaint → recall)</th><th>Flagged by alert</th></tr>
+    <tr><td>Automaker-initiated</td><td>2,293</td><td>65%</td><td>2</td><td>17</td><td>29%</td></tr>
+    <tr><td>NHTSA-influenced</td><td>279</td><td>96%</td><td>38</td><td>41</td><td>76%</td></tr>
+  </table>
+  <p class="note">Caveat: NHTSA chooses what to investigate partly because complaints exist, so this is not a like-for-like comparison.</p>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h2>Which systems give early warning?</h2>
+    <p class="note">Share of recalls preceded by owner complaints (systems with 30+ recalls).</p>
+    <div style="height:460px; width:100%;">                            <div id="3c93fc90-32db-484f-b198-5ea23636eb5e" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("3c93fc90-32db-484f-b198-5ea23636eb5e")) {                    Plotly.newPlot(                        "3c93fc90-32db-484f-b198-5ea23636eb5e",                        [{"customdata":{"dtype":"i2","bdata":"nABBAEgA4AD3AGkAngBzALcAygDlALcB9wCWAA=="},"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003e%{x:.1f}% had complaints first\u003cbr\u003e%{customdata} recalls\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#257de0","cornerradius":4},"orientation":"h","x":{"dtype":"f8","bdata":"Yyd2Yif2SUB3Yid2YidKQDmO4ziOY0pAtm3btm3LTEASyTLpGZFOQNu2bdu2bU9Amd\u002fV4iZMUEBvetOb3vRQQOCg27VywlFAleEbUWDSUUCDr6ciTR9SQJb5TGRMa1NAK1pffLiiU0BVVVVVVVVUQA=="},"y":["Lighting","Wheels And Tires","Suspension","Airbags","Seats And Restraints","Visibility","Fuel\u002fPropulsion","Steering","Brakes","Structure","Powertrain","Electrical","Driver Assist (Adas)","Engine"],"type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"l":10,"r":20,"t":10,"b":40},"font":{"family":"system-ui, -apple-system, Segoe UI, sans-serif","size":13,"color":"#191919"},"hoverlabel":{"font":{"size":13},"bgcolor":"white"},"height":460,"showlegend":false,"xaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6","title":{"font":{"color":"#666666"},"text":"% of recalls with owner complaints before the recall"},"range":[0,100],"ticksuffix":"%"},"yaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6"},"bargap":0.35},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div>
+  </div>
+  <div class="card">
+    <h2>The operating decision: catch more vs. review more</h2>
+    <p class="note">Each point is an alert setting. Precision stays near 40% at every setting, so the real choice is
+    investigation capacity. <span class="key"></span>Recommended: min 2, 3σ.</p>
+    <div style="height:360px; width:100%;">                            <div id="40d3ea95-05ba-4a51-9389-76473bdabe6f" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("40d3ea95-05ba-4a51-9389-76473bdabe6f")) {                    Plotly.newPlot(                        "40d3ea95-05ba-4a51-9389-76473bdabe6f",                        [{"customdata":{"dtype":"f8","bdata":"AAAAAADAREDNzMzMzMxDQJqZmZmZWURAZmZmZmamQ0BmZmZmZmZFQAAAAAAAAEVA"},"hovertemplate":"\u003cb\u003e%{text}\u003c\u002fb\u003e\u003cbr\u003eDetection: %{y}%\u003cbr\u003eAlerts to review: %{x:,}\u003cbr\u003ePrecision: %{customdata}%\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#257de0","line":{"color":"white","width":2},"size":10},"mode":"markers+text","text":["min 2, 2\u03c3","min 2, 3\u03c3","min 3, 2\u03c3","min 3, 3\u03c3","min 5, 2\u03c3","min 5, 3\u03c3"],"textfont":{"color":"#666666","size":12},"textposition":"top center","x":{"dtype":"i2","bdata":"AR4mG9AM2gtJBf4E"},"y":{"dtype":"f8","bdata":"AAAAAADAQkCamZmZmRlBQJqZmZmZmTdAmpmZmZkZNkAzMzMzMzMsQM3MzMzMzCpA"},"type":"scatter"},{"hoverinfo":"skip","marker":{"color":"#f47230","line":{"color":"white","width":2},"size":16},"mode":"markers","x":{"dtype":"i2","bdata":"Jhs="},"y":{"dtype":"f8","bdata":"mpmZmZkZQUA="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"l":10,"r":20,"t":10,"b":40},"font":{"family":"system-ui, -apple-system, Segoe UI, sans-serif","size":13,"color":"#191919"},"hoverlabel":{"font":{"size":13},"bgcolor":"white"},"height":360,"showlegend":false,"xaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6","title":{"font":{"color":"#666666"},"text":"Alerts to review (workload)"}},"yaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6","title":{"font":{"color":"#666666"},"text":"Recalls flagged early"},"ticksuffix":"%","range":[0,46.875]}},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Current watchlist</h2>
+  <p class="note">Vehicle/system groups that crossed the alert threshold in the last 3 months of data with no recall
+  in the prior year. <b>These are statistical flags for further review, not safety determinations.</b></p>
+  <table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Year</th>
+      <th>Make</th>
+      <th>Model</th>
+      <th>System</th>
+      <th>Latest alert</th>
+      <th>Complaints (12 mo)</th>
+      <th>Crash/fire (12 mo)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2025</td>
+      <td>HONDA</td>
+      <td>ODYSSEY</td>
+      <td>ENGINE</td>
+      <td>Oct 2026</td>
+      <td>278</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>2025</td>
+      <td>HONDA</td>
+      <td>ODYSSEY</td>
+      <td>ELECTRICAL</td>
+      <td>Oct 2026</td>
+      <td>251</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>2024</td>
+      <td>JEEP</td>
+      <td>WRANGLER</td>
+      <td>FUEL/PROPULSION</td>
+      <td>Sep 2026</td>
+      <td>195</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>2026</td>
+      <td>TESLA</td>
+      <td>MODEL Y</td>
+      <td>DRIVER ASSIST (ADAS)</td>
+      <td>Oct 2026</td>
+      <td>167</td>
+      <td>52</td>
+    </tr>
+    <tr>
+      <td>2020</td>
+      <td>FORD</td>
+      <td>F-150</td>
+      <td>POWERTRAIN</td>
+      <td>Aug 2026</td>
+      <td>143</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>2017</td>
+      <td>FORD</td>
+      <td>EDGE</td>
+      <td>ENGINE</td>
+      <td>Sep 2026</td>
+      <td>139</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>2022</td>
+      <td>CHEVROLET</td>
+      <td>SILVERADO 1500</td>
+      <td>ENGINE</td>
+      <td>Aug 2026</td>
+      <td>136</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>2018</td>
+      <td>FORD</td>
+      <td>EDGE</td>
+      <td>ENGINE</td>
+      <td>Sep 2026</td>
+      <td>132</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2024</td>
+      <td>GMC</td>
+      <td>SIERRA 1500</td>
+      <td>ENGINE</td>
+      <td>Sep 2026</td>
+      <td>122</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>2026</td>
+      <td>GMC</td>
+      <td>SIERRA 1500</td>
+      <td>ENGINE</td>
+      <td>Sep 2026</td>
+      <td>110</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>2022</td>
+      <td>GMC</td>
+      <td>SIERRA 1500</td>
+      <td>ENGINE</td>
+      <td>Aug 2026</td>
+      <td>108</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2018</td>
+      <td>CHRYSLER</td>
+      <td>PACIFICA</td>
+      <td>STEERING</td>
+      <td>Aug 2026</td>
+      <td>88</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2023</td>
+      <td>TESLA</td>
+      <td>MODEL Y</td>
+      <td>SUSPENSION</td>
+      <td>Aug 2026</td>
+      <td>88</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2024</td>
+      <td>CHEVROLET</td>
+      <td>SILVERADO 1500</td>
+      <td>ENGINE</td>
+      <td>Aug 2026</td>
+      <td>86</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>2021</td>
+      <td>GMC</td>
+      <td>YUKON XL</td>
+      <td>ENGINE</td>
+      <td>Sep 2026</td>
+      <td>81</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2025</td>
+      <td>ACURA</td>
+      <td>MDX</td>
+      <td>ENGINE</td>
+      <td>Aug 2026</td>
+      <td>80</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2026</td>
+      <td>CHEVROLET</td>
+      <td>SILVERADO 1500</td>
+      <td>ENGINE</td>
+      <td>Oct 2026</td>
+      <td>80</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>2023</td>
+      <td>GMC</td>
+      <td>YUKON XL</td>
+      <td>ENGINE</td>
+      <td>Aug 2026</td>
+      <td>78</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2023</td>
+      <td>GMC</td>
+      <td>SIERRA 1500</td>
+      <td>STRUCTURE</td>
+      <td>Sep 2026</td>
+      <td>69</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2016</td>
+      <td>FORD</td>
+      <td>EDGE</td>
+      <td>ENGINE</td>
+      <td>Oct 2026</td>
+      <td>68</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="card">
+  <h2>Method &amp; limitations</h2>
+  <p class="note">
+  <b>Data:</b> NHTSA ODI complaints, recalls (Part 573 report date), investigations and manufacturer communications;
+  Transport Canada Vehicle Recalls Database. Scope: 39 light-vehicle brands, recalls covering 1,000+ vehicles,
+  model years 2015+. Complaints are de-duplicated by ODI number and matched to recalls on make, model, model year
+  and a harmonized system grouping.<br>
+  <b>Alert:</b> c-chart per vehicle/system; a month alerts when complaints ≥ 2 and exceed the trailing 12-month
+  mean + 3·√mean. Backtested against every in-scope recall; precision measured as the share of alerted
+  series recalled within 24 months.<br>
+  <b>Limitations:</b> complaints are self-reported and spike with media coverage; no public sales volumes, so
+  high-volume models naturally generate more complaints; strict system matching makes results conservative;
+  complaint files begin January 2015, so the earliest complaints on model-year 2015 vehicles are missing.
+  </p>
+</div>
+
+<footer>
+  Built by Mirna Neves · <a href="https://www.linkedin.com/in/mirna-neves">LinkedIn</a> · <a href="https://github.com/mirna-neves/vehicle-defect-early-warning">Code on GitHub</a><br>
+  Data through October 2026. Public data from NHTSA and Transport Canada; this analysis is independent and not
+  affiliated with either agency or any automaker.
+</footer>
+</main></body></html>
